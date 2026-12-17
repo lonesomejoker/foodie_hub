@@ -62,22 +62,23 @@ export function Navbar() {
             ))}
           </nav>
 
-          <Link to="/profile" className="hidden sm:inline-flex">
+          <Link to="/profile" className="inline-flex">
             <Button variant="ghost" size="icon" aria-label="Customer profile">
               <IoPersonOutline className="h-5 w-5" />
             </Button>
           </Link>
 
           <Button
-            variant="default"
+            variant="ghost"
             size="sm"
             onClick={() => dispatch(setCartOpen(true))}
-            className="relative gap-2 rounded-full px-4"
+            aria-label="Open cart"
+            className="relative h-9 w-9 p-0 sm:h-8 sm:w-auto sm:gap-2 sm:rounded-full sm:bg-primary sm:px-4 sm:text-primary-foreground sm:shadow-sm sm:hover:bg-primary/90 sm:hover:text-primary-foreground"
           >
-            <IoCartOutline className="h-4 w-4" />
-            <span>Cart</span>
+            <IoCartOutline className="h-5 w-5 sm:h-4 sm:w-4" />
+            <span className="hidden sm:inline">Cart</span>
             {totalCount > 0 && (
-              <span className="ml-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-xs font-bold text-primary">
+              <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground sm:static sm:ml-0.5 sm:h-5 sm:min-w-5 sm:bg-white sm:px-1.5 sm:text-xs sm:text-primary">
                 {totalCount}
               </span>
             )}
