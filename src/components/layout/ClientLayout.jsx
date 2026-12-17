@@ -12,24 +12,38 @@ export function ClientLayout() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.45,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      wheelMultiplier: 1,
-    })
-    lenisRef.current = lenis
-
     let rafId = 0
-    const raf = (time) => {
-      lenis.raf(time)
+    let lenis = null
+
+    const initLenis = () => {
+      lenis = new Lenis({
+        duration: 1.45,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        wheelMultiplier: 1,
+      })
+      lenisRef.current = lenis
+
+      const raf = (time) => {
+        lenis.raf(time)
+        rafId = requestAnimationFrame(raf)
+      }
       rafId = requestAnimationFrame(raf)
     }
-    rafId = requestAnimationFrame(raf)
+
+    const idleId =
+      typeof window.requestIdleCallback === 'function'
+        ? window.requestIdleCallback(initLenis, { timeout: 1000 })
+        : window.setTimeout(initLenis, 1)
 
     return () => {
+      if (typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleId)
+      } else {
+        window.clearTimeout(idleId)
+      }
       cancelAnimationFrame(rafId)
-      lenis.destroy()
+      lenis?.destroy()
       lenisRef.current = null
     }
   }, [])
