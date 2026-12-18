@@ -33,7 +33,7 @@ export function PromoBanners() {
         </div>
         <div className="pointer-events-none absolute -right-6 bottom-0 top-0 my-auto flex items-center sm:right-2">
           <img
-            src="/images/promo-salad.png"
+            src="/images/promo-salad.webp"
             alt="Healthy salad bowl"
             loading="lazy"
             decoding="async"
@@ -69,7 +69,7 @@ export function PromoBanners() {
         </div>
         <div className="pointer-events-none absolute -right-3 bottom-0 top-0 my-auto flex items-center sm:right-1">
           <img
-            src="/images/hero-burger.png"
+            src="/images/hero-burger.webp"
             alt="Family combo burger meal"
             loading="lazy"
             decoding="async"

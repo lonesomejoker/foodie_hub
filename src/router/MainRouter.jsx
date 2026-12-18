@@ -1,9 +1,10 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { ClientLayout } from '@/components/layout/ClientLayout'
+import HomePage from '../pages/HomePage'
 
 // Lazy-loaded pages for optimal bundle splitting
-const HomePage = lazy(() => import('@/pages/HomePage'))
+
 const RestaurantsPage = lazy(() => import('@/pages/RestaurantsPage'))
 const RestaurantDetailPage = lazy(() => import('@/pages/RestaurantDetailPage'))
 const CheckoutPage = lazy(() => import('@/pages/CheckoutPage'))

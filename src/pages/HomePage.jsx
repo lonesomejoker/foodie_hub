@@ -27,14 +27,14 @@ export default function HomePage() {
   const swiperRef = useRef(null)
   const featuredSwiperRef = useRef(null)
   const featuredRestaurants = [...RESTAURANTS]
-    .sort((a, b) => Number(b.featured) - Number(a.featured))
+    .sort((a, b) => Number(b.featured) - Number(a.featured)) // Sort by featured first
     .slice(0, 6)
 
   const activeHeroTheme = HERO_SLIDES[activeSlide]?.theme ?? HERO_SLIDES[0].theme
 
   return (
     <div className="space-y-14">
-      <div className="flex min-h-[calc(100vh-6.5rem)] flex-col justify-center gap-5">
+      <div className="flex min-h-fit xl:min-h-[calc(100vh-6.5rem)] 2xl:min-h-fit flex-col justify-center gap-5">
         <section
           aria-roledescription="carousel"
           aria-label="Featured dishes"
@@ -100,9 +100,11 @@ export default function HomePage() {
                     <img
                       src={slide.image}
                       alt={slide.imageAlt}
+                      width={420}
+                      height={330}
                       loading={index === 0 ? 'eager' : 'lazy'}
                       fetchPriority={index === 0 ? 'high' : 'low'}
-                      decoding="async"
+                      decoding={index === 0 ? 'sync' : 'async'}
                       className="h-56 w-full max-w-[420px] object-contain lg:object-cover drop-shadow-2xl sm:h-64 lg:h-[330px]"
                     />
                     <div className="absolute bottom-1 left-2 rounded-2xl border border-white/80 bg-white/95 p-3 shadow-lg backdrop-blur-sm sm:bottom-3 sm:left-4 sm:p-3.5">

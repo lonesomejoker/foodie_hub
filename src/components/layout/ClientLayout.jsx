@@ -35,7 +35,7 @@ export function ClientLayout() {
     return () => {
       window.removeEventListener('overlay-scroll-lock', handleOverlayScrollLock)
       cancelAnimationFrame(rafId)
-      lenis.destroy()
+      lenis?.destroy()
       lenisRef.current = null
     }
   }, [])

@@ -6,7 +6,7 @@ export const HERO_SLIDES = [
     titleLine2: 'Delivered Fast.',
     description:
       'Discover the best restaurants, cuisines and exclusive offers near you.',
-    image: '/images/hero-burger.png',
+    image: '/images/hero-burger.webp',
     imageAlt: 'Spicy Zinger Burger with fries',
     cardTitle: 'Spicy Zinger Burger',
     cardSubtitle: 'Crispy chicken burger',
@@ -30,7 +30,7 @@ export const HERO_SLIDES = [
     titleLine2: 'Hot & Crispy.',
     description:
       'Hand-stretched dough, San Marzano tomatoes, and fresh mozzarella delivered straight to you.',
-    image: '/images/hero-pizza.png',
+    image: '/images/hero-pizza.webp',
     imageAlt: 'Truffle Margherita Pizza',
     cardTitle: 'Truffle Margherita',
     cardSubtitle: 'Wood-fired classic',
@@ -54,7 +54,7 @@ export const HERO_SLIDES = [
     titleLine2: 'Made Fresh Daily.',
     description:
       'Rich broths, crisp greens, and bold flavors crafted by top-rated local kitchens.',
-    image: '/images/hero-ramen.png',
+    image: '/images/hero-ramen.webp',
     imageAlt: 'Tonkotsu Ramen bowl',
     cardTitle: 'Tonkotsu Ramen',
     cardSubtitle: 'Slow-simmered broth',
