@@ -9,8 +9,21 @@ export function Drawer({ open, onClose, title, children, className }) {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose()
     }
-    if (open) document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
+    if (!open) return
+
+    const previousOverflow = document.body.style.overflow
+    const previousHtmlOverflow = document.documentElement.style.overflow
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+    window.dispatchEvent(new CustomEvent('overlay-scroll-lock', { detail: true }))
+    document.addEventListener('keydown', onKeyDown)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.documentElement.style.overflow = previousHtmlOverflow
+      window.dispatchEvent(new CustomEvent('overlay-scroll-lock', { detail: false }))
+      document.removeEventListener('keydown', onKeyDown)
+    }
   }, [open, onClose])
 
   if (!open) return null

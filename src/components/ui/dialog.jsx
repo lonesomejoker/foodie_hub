@@ -8,8 +8,21 @@ export function Dialog({ open, onClose, title, children, className }) {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') onClose()
     }
-    if (open) document.addEventListener('keydown', onKeyDown)
-    return () => document.removeEventListener('keydown', onKeyDown)
+    if (!open) return
+
+    const previousOverflow = document.body.style.overflow
+    const previousHtmlOverflow = document.documentElement.style.overflow
+    document.body.style.overflow = 'hidden'
+    document.documentElement.style.overflow = 'hidden'
+    window.dispatchEvent(new CustomEvent('overlay-scroll-lock', { detail: true }))
+    document.addEventListener('keydown', onKeyDown)
+
+    return () => {
+      document.body.style.overflow = previousOverflow
+      document.documentElement.style.overflow = previousHtmlOverflow
+      window.dispatchEvent(new CustomEvent('overlay-scroll-lock', { detail: false }))
+      document.removeEventListener('keydown', onKeyDown)
+    }
   }, [open, onClose])
 
   if (!open) return null
@@ -29,6 +42,7 @@ export function Dialog({ open, onClose, title, children, className }) {
           'relative z-10 w-full max-w-lg rounded-2xl border border-border bg-card p-6 shadow-2xl max-h-[90vh] overflow-y-auto',
           className
         )}
+        data-lenis-prevent
       >
         <div className="flex items-center justify-between border-b border-border pb-3 mb-4">
           <h3>{title}</h3>

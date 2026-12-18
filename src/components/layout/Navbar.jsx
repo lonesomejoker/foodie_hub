@@ -16,10 +16,8 @@ const NAV_LINKS = [
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const dispatch = useDispatch()
-  const items = useSelector((state) => state.cart.items)
-  const { user } = useAppContext()
-
-  const totalCount = items.reduce((sum, item) => sum + item.quantity, 0)
+  const user = useSelector((state) => state.user)
+  const { cartCount } = useAppContext()
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-card/90 backdrop-blur-md">
@@ -77,9 +75,9 @@ export function Navbar() {
           >
             <IoCartOutline className="h-5 w-5 sm:h-4 sm:w-4" />
             <span className="hidden sm:inline">Cart</span>
-            {totalCount > 0 && (
+            {cartCount > 0 && (
               <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground sm:static sm:ml-0.5 sm:h-5 sm:min-w-5 sm:bg-white sm:px-1.5 sm:text-xs sm:text-primary">
-                {totalCount}
+                {cartCount}
               </span>
             )}
           </Button>

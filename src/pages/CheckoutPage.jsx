@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useDispatch, useSelector } from 'react-redux'
 import { clearCart } from '@/store/cartSlice'
-import { useAppContext } from '@/context/AppContext'
+import { addOrder } from '@/store/orderHistorySlice'
 
 const checkoutSchema = z.object({
   address: z.string().min(5, 'Please enter a valid delivery address'),
@@ -21,7 +21,7 @@ export default function CheckoutPage() {
   const navigate = useNavigate()
   const dispatch = useDispatch()
   const items = useSelector((state) => state.cart.items)
-  const { user, placeOrder } = useAppContext()
+  const user = useSelector((state) => state.user)
 
   const {
     register,
@@ -45,17 +45,19 @@ export default function CheckoutPage() {
 
   const onSubmit = (data) => {
     if (items.length === 0) return
-    placeOrder({
-      restaurantName: items[0].menuItem.restaurantName,
-      items: items.map((i) => ({
-        name: i.menuItem.name,
-        quantity: i.quantity,
-        price: i.unitPrice * i.quantity,
-      })),
-      total,
-      estimatedDelivery: '25-35 mins',
-      address: data.address,
-    })
+    dispatch(
+      addOrder({
+        restaurantName: items[0].menuItem.restaurantName,
+        items: items.map((i) => ({
+          name: i.menuItem.name,
+          quantity: i.quantity,
+          price: i.unitPrice * i.quantity,
+        })),
+        total,
+        estimatedDelivery: '25-35 mins',
+        address: data.address,
+      })
+    )
     dispatch(clearCart())
     navigate('/orders')
   }

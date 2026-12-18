@@ -2,7 +2,8 @@ import { CheckCircle2, ChefHat, Bike, PackageCheck } from 'lucide-react'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
-import { useAppContext } from '@/context/AppContext'
+import { useDispatch, useSelector } from 'react-redux'
+import { advanceOrderStatus } from '@/store/orderHistorySlice'
 
 const STEPS = [
   { key: 'confirmed', label: 'Confirmed', icon: CheckCircle2 },
@@ -12,7 +13,8 @@ const STEPS = [
 ]
 
 export default function OrderTrackingPage() {
-  const { orders, advanceOrderStatus } = useAppContext()
+  const dispatch = useDispatch()
+  const orders = useSelector((state) => state.orderHistory.orders)
   const activeOrder = orders[0]
 
   if (!activeOrder) {
@@ -50,7 +52,7 @@ export default function OrderTrackingPage() {
               <Button
                 size="sm"
                 variant="outline"
-                onClick={() => advanceOrderStatus(activeOrder.id)}
+                onClick={() => dispatch(advanceOrderStatus(activeOrder.id))}
               >
                 Simulate Next Step
               </Button>

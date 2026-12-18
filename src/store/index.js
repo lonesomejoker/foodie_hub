@@ -11,17 +11,21 @@ import {
 } from 'redux-persist'
 import storage from 'redux-persist/lib/storage'
 import cartReducer from './cartSlice'
+import userReducer from './userSlice'
+import orderHistoryReducer from './orderHistorySlice'
 
 const webStorage = storage.default || storage
 
 const persistConfig = {
   key: 'foodiehub-root',
   storage: webStorage,
-  whitelist: ['cart'],
+  whitelist: ['cart', 'user', 'orderHistory'],
 }
 
 const rootReducer = combineReducers({
   cart: cartReducer,
+  user: userReducer,
+  orderHistory: orderHistoryReducer,
 })
 
 const persistedReducer = persistReducer(persistConfig, rootReducer)

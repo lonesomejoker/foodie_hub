@@ -19,6 +19,11 @@ export function ClientLayout() {
       wheelMultiplier: 1,
     })
     lenisRef.current = lenis
+    const handleOverlayScrollLock = (event) => {
+      if (event.detail) lenis.stop()
+      else lenis.start()
+    }
+    window.addEventListener('overlay-scroll-lock', handleOverlayScrollLock)
 
     let rafId = 0
     const raf = (time) => {
@@ -28,6 +33,7 @@ export function ClientLayout() {
     rafId = requestAnimationFrame(raf)
 
     return () => {
+      window.removeEventListener('overlay-scroll-lock', handleOverlayScrollLock)
       cancelAnimationFrame(rafId)
       lenis.destroy()
       lenisRef.current = null

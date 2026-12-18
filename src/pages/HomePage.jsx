@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
-  Flame,
   Play,
 } from 'lucide-react'
 import { Swiper, SwiperSlide } from 'swiper/react'
@@ -285,9 +284,11 @@ export default function HomePage() {
       <PromoBanners />
 
       <section className="space-y-6">
-        <div className="flex items-center gap-2">
-          <Flame className="h-6 w-6 text-primary" />
-          <h2>Popular Dishes Near You</h2>
+        <div className="space-y-1">
+            <h2>Popular Dishes Near You</h2>
+          <p className="text-muted-foreground">
+            Most-loved dishes ready to order from top local restaurants
+          </p>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
